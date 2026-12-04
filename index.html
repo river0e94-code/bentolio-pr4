@@ -11,11 +11,11 @@
     <header class="site-header card">
       <a class="wordmark" href="#top"><i>Julia</i> Huang</a>
       <div class="header-actions">
-        <a class="buy-link" href="#contact">Buy</a>
+        <button class="buy-link" type="button" data-modal-open>Buy</button>
         <div class="menu" data-js="menu">
-          <button class="menu-toggle" type="button"
+          <button class="menu-toggle" type="button" data-menu-toggle
                   aria-controls="site-menu" aria-expanded="false">
-            Menu <span class="arrow" aria-hidden="true">↗</span>
+            <span>Menu</span><span class="arrow" aria-hidden="true">↗</span>
           </button>
           <nav class="menu-panel card" id="site-menu" aria-label="Site navigation" hidden>
             <a href="#projects">Project</a>
@@ -40,17 +40,20 @@
             </section>
 
             <section class="portrait card" aria-label="Portrait gallery" data-js="slider">
-              <div class="portrait-slide is-active">
+              <div class="portrait-slide is-active" data-slide aria-label="Portrait, full view">
                 <img src="images/portrait.webp" width="330" height="477"
                      alt="Julia Huang with pink hair, round glasses, and a beige sweater">
               </div>
-              <div class="portrait-slide" hidden>
-                <p>Portrait preview coming soon.</p>
+              <div class="portrait-slide portrait-slide--detail" data-slide
+                   aria-label="Portrait, close-up" hidden>
+                <img src="images/portrait.webp" width="330" height="477"
+                     alt="A closer view of Julia Huang's portrait">
               </div>
               <button class="portrait-control portrait-control--previous" type="button"
-                      aria-label="Previous portrait">‹</button>
+                      aria-label="Previous portrait" data-slide-previous>‹</button>
               <button class="portrait-control portrait-control--next" type="button"
-                      aria-label="Next portrait">›</button>
+                      aria-label="Next portrait" data-slide-next>›</button>
+              <p class="slide-count" data-slide-count aria-live="polite">1 / 2</p>
             </section>
           </div>
 
@@ -65,54 +68,83 @@
             <section class="contact card" id="contact" aria-labelledby="contact-title">
               <p>Have some<br>questions?</p>
               <span class="arrow" aria-hidden="true">↗</span>
-              <h2 id="contact-title">Contact me</h2>
+              <h2 id="contact-title">
+                <button class="contact-button" type="button" data-modal-open>Contact me</button>
+              </h2>
             </section>
           </div>
         </div>
 
-        <section class="projects card" id="projects" aria-label="Selected projects" data-js="accordion">
-          <article class="project is-open">
-            <h2>
-              <button class="project-toggle" type="button"
-                      aria-expanded="true" aria-controls="musea-panel">
-                Musea <span class="project-arrow" aria-hidden="true">↓</span>
-              </button>
-            </h2>
-            <div class="project-panel" id="musea-panel">
-              <img src="images/musea.webp" width="399" height="269"
-                   alt="Musea interior concept with a pink armchair and a round side table">
+        <section class="projects card" id="projects" aria-label="Selected projects" data-js="tabs">
+          <div class="project-tabs" role="tablist" aria-label="Project categories">
+            <button class="tab-button is-active" id="interiors-tab" type="button"
+                    role="tab" data-tab aria-selected="true"
+                    aria-controls="interiors-panel">Interiors</button>
+            <button class="tab-button" id="digital-tab" type="button" role="tab"
+                    data-tab aria-selected="false" aria-controls="digital-panel"
+                    tabindex="-1">Digital art</button>
+          </div>
+
+          <div class="project-panels" data-js="accordion">
+            <div class="category-panel" id="interiors-panel" role="tabpanel"
+                 aria-labelledby="interiors-tab" tabindex="0">
+              <article class="project is-open">
+                <h2>
+                  <button class="project-toggle" id="musea-toggle" type="button"
+                          data-accordion-toggle aria-expanded="true" aria-controls="musea-panel">
+                    Musea <span class="project-arrow" aria-hidden="true">↓</span>
+                  </button>
+                </h2>
+                <div class="project-panel" id="musea-panel"
+                     role="region" aria-labelledby="musea-toggle">
+                  <img src="images/musea.webp" width="399" height="269"
+                       alt="Musea interior concept with a pink armchair and a round side table">
+                </div>
+              </article>
+
+              <article class="project">
+                <h2>
+                  <button class="project-toggle" id="elara-toggle" type="button"
+                          data-accordion-toggle aria-expanded="false" aria-controls="elara-panel">
+                    Elara <span class="project-arrow" aria-hidden="true">↓</span>
+                  </button>
+                </h2>
+                <div class="project-panel" id="elara-panel"
+                     role="region" aria-labelledby="elara-toggle" hidden>
+                  <p>A study of sculptural furniture, warm light and quiet spaces.</p>
+                </div>
+              </article>
             </div>
-          </article>
 
-          <article class="project">
-            <h2>
-              <button class="project-toggle" type="button"
-                      aria-expanded="false" aria-controls="elara-panel">
-                Elara <span class="project-arrow" aria-hidden="true">↓</span>
-              </button>
-            </h2>
-            <div class="project-panel" id="elara-panel" hidden></div>
-          </article>
+            <div class="category-panel" id="digital-panel" role="tabpanel"
+                 aria-labelledby="digital-tab" tabindex="0" hidden>
+              <article class="project">
+                <h2>
+                  <button class="project-toggle" id="verve-toggle" type="button"
+                          data-accordion-toggle aria-expanded="false" aria-controls="verve-panel">
+                    Verve <span class="project-arrow" aria-hidden="true">↓</span>
+                  </button>
+                </h2>
+                <div class="project-panel" id="verve-panel"
+                     role="region" aria-labelledby="verve-toggle" hidden>
+                  <p>Digital compositions exploring colour, movement and creative expression.</p>
+                </div>
+              </article>
 
-          <article class="project">
-            <h2>
-              <button class="project-toggle" type="button"
-                      aria-expanded="false" aria-controls="verve-panel">
-                Verve <span class="project-arrow" aria-hidden="true">↓</span>
-              </button>
-            </h2>
-            <div class="project-panel" id="verve-panel" hidden></div>
-          </article>
-
-          <article class="project">
-            <h2>
-              <button class="project-toggle" type="button"
-                      aria-expanded="false" aria-controls="zephyr-panel">
-                Zephyr <span class="project-arrow" aria-hidden="true">↓</span>
-              </button>
-            </h2>
-            <div class="project-panel" id="zephyr-panel" hidden></div>
-          </article>
+              <article class="project">
+                <h2>
+                  <button class="project-toggle" id="zephyr-toggle" type="button"
+                          data-accordion-toggle aria-expanded="false" aria-controls="zephyr-panel">
+                    Zephyr <span class="project-arrow" aria-hidden="true">↓</span>
+                  </button>
+                </h2>
+                <div class="project-panel" id="zephyr-panel"
+                     role="region" aria-labelledby="zephyr-toggle" hidden>
+                  <p>An exploration of flowing shapes and soft, atmospheric textures.</p>
+                </div>
+              </article>
+            </div>
+          </div>
         </section>
       </main>
 
@@ -125,5 +157,49 @@
         <small class="diagnostics" data-js-status lang="ru">Проверяем подключение JavaScript…</small>
       </footer>
     </div>
+
+    <aside class="cookie-notice" data-js="cookies" aria-label="Cookies notice">
+      <p>This demo sets no cookies. You can dismiss this notice.</p>
+      <button class="action-button" type="button" data-cookie-accept>Accept</button>
+    </aside>
+
+    <dialog class="contact-dialog" id="contact-dialog" data-js="modal"
+            aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" data-modal-close
+              aria-label="Close contact form">×</button>
+      <h2 id="dialog-title">Let's create something.</h2>
+      <p class="dialog-intro">Tell me about your idea.</p>
+
+      <form class="contact-form" data-js="form" novalidate>
+        <div class="form-field">
+          <label for="contact-name">Your name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name"
+                 required aria-describedby="name-error">
+          <small class="field-error" id="name-error" data-error="name"></small>
+        </div>
+        <div class="form-field">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email"
+                 required aria-describedby="email-error">
+          <small class="field-error" id="email-error" data-error="email"></small>
+        </div>
+        <div class="form-field">
+          <label for="contact-message">Your idea</label>
+          <textarea id="contact-message" name="message" rows="3"
+                    required aria-describedby="message-error"></textarea>
+          <small class="field-error" id="message-error" data-error="message"></small>
+        </div>
+        <div class="form-field">
+          <label class="consent-label" for="contact-consent">
+            <input id="contact-consent" name="consent" type="checkbox"
+                   required aria-describedby="consent-error">
+            I agree to use the entered details for this demo.
+          </label>
+          <small class="field-error" id="consent-error" data-error="consent"></small>
+        </div>
+        <button class="action-button" type="submit">Check request</button>
+        <p class="form-status" data-form-status role="status"></p>
+      </form>
+    </dialog>
   </body>
 </html>
