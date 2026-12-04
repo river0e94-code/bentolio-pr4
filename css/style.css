@@ -93,6 +93,37 @@ textarea:focus-visible,
   line-height: 1;
 }
 
+.arrow {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+}
+
+.arrow::before,
+.arrow::after {
+  position: absolute;
+  content: "";
+}
+
+.arrow::before {
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.arrow::after {
+  top: 9px;
+  right: -3px;
+  width: 26px;
+  height: 2px;
+  transform: rotate(-45deg);
+  background: currentColor;
+}
+
 /* Шапка и выпадающее меню */
 .site-header,
 .header-actions,
@@ -148,10 +179,6 @@ textarea:focus-visible,
   gap: 8px;
   font-size: 20px;
   font-weight: 700;
-}
-
-.menu-toggle .arrow {
-  font-size: 27px;
 }
 
 .menu-panel {
@@ -349,9 +376,8 @@ textarea:focus-visible,
 
 .contact .arrow {
   position: absolute;
-  top: 30px;
+  top: 36px;
   right: 28px;
-  font-size: 36px;
 }
 
 .contact h2 {

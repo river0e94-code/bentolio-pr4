@@ -37,7 +37,7 @@ function initMenu() {
 // Одна вкладка и соответствующая ей панель видны одновременно.
 function initTabs() {
   const component = document.querySelector('[data-js="tabs"]');
-  const tabs = Array.from(component.querySelectorAll("[data-tab]"));
+  const tabs = component.querySelectorAll("[data-tab]");
 
   function selectTab(selectedTab) {
     tabs.forEach((tab) => {
