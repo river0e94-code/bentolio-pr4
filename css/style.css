@@ -73,7 +73,10 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
@@ -169,6 +172,19 @@ button:focus-visible {
   padding: 8px 12px;
 }
 
+.menu-panel a:hover {
+  border-radius: 8px;
+  background: var(--accent);
+}
+
+.menu-icon {
+  display: none;
+  width: 18px;
+  height: 12px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+}
+
 /* Основная сетка и карточки профиля */
 .layout,
 .portfolio,
@@ -254,6 +270,21 @@ button:focus-visible {
   object-fit: cover;
 }
 
+.portrait-slide--detail img {
+  transform: scale(1.3);
+}
+
+.slide-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  font: 14px/1 Arial, sans-serif;
+}
+
 .portrait-control {
   position: absolute;
   top: 56.2%;
@@ -327,11 +358,41 @@ button:focus-visible {
   letter-spacing: -0.035em;
 }
 
+.contact-button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  content: "";
+}
+
+.contact-button:hover {
+  text-decoration: underline;
+}
+
 /* Аккордеон проектов */
 .projects {
   display: flex;
   flex-direction: column;
   padding: var(--space) var(--space) 4px;
+}
+
+.project-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 24px;
+  font-size: 15px;
+}
+
+.tab-button.is-active {
+  background: #000;
+  color: #fff;
 }
 
 .project + .project {
@@ -381,9 +442,10 @@ button:focus-visible {
   object-fit: cover;
 }
 
-.project-panel:empty {
-  min-height: 116px;
-  border: 1px dashed var(--focus);
+.project-panel p {
+  margin: 0;
+  padding: 16px 0;
+  line-height: 1.5;
 }
 
 /* Подвал и диагностика по заданию */
@@ -414,6 +476,134 @@ button:focus-visible {
   color: var(--focus);
   font: 11px/1.25 Arial, sans-serif;
   text-align: center;
+}
+
+/* Окно контакта, форма и уведомление cookies */
+.contact-dialog {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 28px;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--page-bg);
+  color: #000;
+}
+
+.contact-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.contact-dialog h2 {
+  max-width: 90%;
+  margin: 0;
+  font-size: 28px;
+}
+
+.dialog-intro {
+  margin: 8px 0 24px;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  font: 30px/1 Arial, sans-serif;
+}
+
+.contact-form,
+.form-field {
+  display: grid;
+  gap: 8px;
+}
+
+.contact-form {
+  gap: 16px;
+  font: 16px/1.4 Arial, sans-serif;
+}
+
+.contact-form input:not([type="checkbox"]),
+.contact-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #bba5a3;
+  border-radius: 8px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: #9c2821;
+  outline: 1px solid #9c2821;
+}
+
+.consent-label {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.consent-label input {
+  flex: none;
+  margin: 3px 0 0;
+}
+
+.field-error {
+  color: #9c2821;
+  font-size: 13px;
+}
+
+.field-error:empty,
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  margin: 0;
+  color: #9c2821;
+  font-size: 14px;
+}
+
+.form-status.is-success {
+  color: #22623c;
+}
+
+.action-button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #000;
+  font: 16px/1.25 Arial, sans-serif;
+}
+
+.action-button:hover {
+  background: var(--card-bg);
+}
+
+.cookie-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: var(--space);
+  padding: 16px 24px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font: 14px/1.4 Arial, sans-serif;
+}
+
+.cookie-notice p {
+  margin: 0;
 }
 
 /* На десктопе проекты и подвал делят правую колонку. */
@@ -475,7 +665,11 @@ button:focus-visible {
   }
 
   .menu-toggle .arrow {
-    font-size: 20px;
+    display: none;
+  }
+
+  .menu-icon {
+    display: block;
   }
 
   .profile-top,
@@ -536,5 +730,15 @@ button:focus-visible {
 
   .socials {
     font-size: 12px;
+  }
+
+  .cookie-notice {
+    flex-direction: column;
+    align-items: start;
+    padding: 16px;
+  }
+
+  .contact-dialog {
+    padding: 24px 20px;
   }
 }
