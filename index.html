@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Julia Huang — AI Artist</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="site-header card">
+      <a class="wordmark" href="#top"><i>Julia</i> Huang</a>
+      <div class="header-actions">
+        <a class="buy-link" href="#contact">Buy</a>
+        <div class="menu" data-js="menu">
+          <button class="menu-toggle" type="button"
+                  aria-controls="site-menu" aria-expanded="false">
+            Menu <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <nav class="menu-panel card" id="site-menu" aria-label="Site navigation" hidden>
+            <a href="#projects">Project</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="portfolio">
+        <div class="profile">
+          <div class="profile-top">
+            <section class="intro card" aria-labelledby="intro-title">
+              <img class="intro-flower" src="images/flower.webp" width="123" height="123" alt="">
+              <h1 class="intro-title" id="intro-title">
+                <span>Artist Redefining</span>
+                <span><em>Architecture</em> with</span>
+                <span>AI-Driven Design</span>
+              </h1>
+            </section>
+
+            <section class="portrait card" aria-label="Portrait gallery" data-js="slider">
+              <div class="portrait-slide is-active">
+                <img src="images/portrait.webp" width="330" height="477"
+                     alt="Julia Huang with pink hair, round glasses, and a beige sweater">
+              </div>
+              <div class="portrait-slide" hidden>
+                <p>Portrait preview coming soon.</p>
+              </div>
+              <button class="portrait-control portrait-control--previous" type="button"
+                      aria-label="Previous portrait">‹</button>
+              <button class="portrait-control portrait-control--next" type="button"
+                      aria-label="Next portrait">›</button>
+            </section>
+          </div>
+
+          <div class="profile-bottom">
+            <section class="about card" id="about" aria-label="About Julia Huang">
+              <img src="images/spark.webp" width="41" height="41" alt="">
+              <p>Julia Huang is an innovative AI artist, renowned for blending cutting-edge
+                technology with creative expression. Based in LA, she crafts unique digital
+                art experiences accessible globally.</p>
+            </section>
+
+            <section class="contact card" id="contact" aria-labelledby="contact-title">
+              <p>Have some<br>questions?</p>
+              <span class="arrow" aria-hidden="true">↗</span>
+              <h2 id="contact-title">Contact me</h2>
+            </section>
+          </div>
+        </div>
+
+        <section class="projects card" id="projects" aria-label="Selected projects" data-js="accordion">
+          <article class="project is-open">
+            <h2>
+              <button class="project-toggle" type="button"
+                      aria-expanded="true" aria-controls="musea-panel">
+                Musea <span class="project-arrow" aria-hidden="true">↓</span>
+              </button>
+            </h2>
+            <div class="project-panel" id="musea-panel">
+              <img src="images/musea.webp" width="399" height="269"
+                   alt="Musea interior concept with a pink armchair and a round side table">
+            </div>
+          </article>
+
+          <article class="project">
+            <h2>
+              <button class="project-toggle" type="button"
+                      aria-expanded="false" aria-controls="elara-panel">
+                Elara <span class="project-arrow" aria-hidden="true">↓</span>
+              </button>
+            </h2>
+            <div class="project-panel" id="elara-panel" hidden></div>
+          </article>
+
+          <article class="project">
+            <h2>
+              <button class="project-toggle" type="button"
+                      aria-expanded="false" aria-controls="verve-panel">
+                Verve <span class="project-arrow" aria-hidden="true">↓</span>
+              </button>
+            </h2>
+            <div class="project-panel" id="verve-panel" hidden></div>
+          </article>
+
+          <article class="project">
+            <h2>
+              <button class="project-toggle" type="button"
+                      aria-expanded="false" aria-controls="zephyr-panel">
+                Zephyr <span class="project-arrow" aria-hidden="true">↓</span>
+              </button>
+            </h2>
+            <div class="project-panel" id="zephyr-panel" hidden></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-footer card">
+        <ul class="socials" aria-label="Social media">
+          <li><a href="https://www.instagram.com/">Instagram</a></li>
+          <li><a href="https://x.com/">Twitter</a></li>
+          <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+        </ul>
+        <small class="diagnostics" data-js-status lang="ru">Проверяем подключение JavaScript…</small>
+      </footer>
+    </div>
+  </body>
+</html>
